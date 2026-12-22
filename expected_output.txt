@@ -1,0 +1,32 @@
+hotspots 2899 bases 6834600
+Iceland: children 9651 calls 677239 children over 80% traced 2037
+  duplications of 3 or 4: 818 sites; in hotspots 78, from 76 children: mother 41, father at most 4; elsewhere 740: mother 107, father 244, traced 351
+    mother 41 and father at most 4 against an even split P <= 4.67e-09; against mother 107 and father 244 elsewhere P <= 2.05e-15
+  children over 80% traced: 19 in hotspots, mother 17; with all the others counted as fathers', P <= 0.000365
+    elsewhere in the same children: mother 40, father 104
+  the same hotspots by class (mother, father), and elsewhere
+    copy inside a repeat: mother 20, father 11; elsewhere mother 1200, father 3835; more maternal inside, P <= 1.94e-06
+    deletion of 3 or 4: mother 26, father 12; elsewhere mother 1604, father 3102; more maternal inside, P <= 1.8e-05
+    duplication of 1 or 2: mother at most 4, father at most 4; elsewhere mother 188, father 913
+    duplication of 3 or 4: mother 41, father at most 4; elsewhere mother 107, father 244
+    duplication of 5 or more: mother 20, father at most 4; elsewhere mother 126, father 349
+    insertion, not a copy: mother at most 4, father 6; elsewhere mother 280, father 1185
+    other: mother at most 4, father at most 4; elsewhere mother 21, father 45
+    other deletion: mother 37, father 48; elsewhere mother 2880, father 11562; more maternal inside, P <= 7.45e-07
+    single base: mother 230, father 662; elsewhere mother 62520, father 237600; more maternal inside, P <= 0.000225
+    in the same hotspots, duplications of 3 or 4 (mother 41, father at most 4) against deletions of 3 or 4 (mother 26, father 12): P <= 0.00949
+SSC: children with calls 4183, autosomal calls 311761, traced 115886; duplications of 3 or 4 in hotspots 48, from 49 children, mother 15; elsewhere 493: mother 55, father 117, both parents named 0
+SPARK: children with calls 5665, autosomal calls 429728, traced 155262; duplications of 3 or 4 in hotspots 52, from 52 children, mother 11; elsewhere 567: mother 77, father 136, both parents named 1
+  children in both sets 0 ; hotspot sites in both 0 ; elsewhere 7
+both US sets: 100 hotspot duplications, mother 26, at most 33 traced at all; against an even split P <= 0.00066; elsewhere mother 132, father 253, traced 385; inside against elsewhere P <= 7e-07 (both with the father at 7)
+  SSC alone, with all 7 counted in it: mother 15, against an even split P <= 0.067
+  SPARK alone, with all 7 counted in it: mother 11, against an even split P <= 0.241
+  other changes in the same hotspots, both US sets (mother, father), and elsewhere
+    copy inside a repeat: mother 31, father 22; elsewhere mother 4373, father 8412; more maternal inside, P <= 0.000263
+    deletion of 3 or 4: mother at most 10, father at most 10; elsewhere mother 1050, father 1860
+    duplication of 1 or 2: mother at most 10, father at most 10; elsewhere mother 187, father 844
+    duplication of 5 or more: mother 11, father at most 10; elsewhere mother 291, father 418
+    insertion, not a copy: mother at most 10, father 12; elsewhere mother 780, father 1756
+    other: mother at most 10, father at most 10; elsewhere mother 780, father 2002
+    other deletion: mother 23, father 12; elsewhere mother 2050, father 6366; more maternal inside, P <= 2.92e-07
+    single base: mother 184, father 485; elsewhere mother 51348, father 186796; more maternal inside, P <= 0.000169
