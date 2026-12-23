@@ -4,6 +4,8 @@ A check of [conjecture 152](https://conjectures.claude.com/genome-gazing/152) on
 
 **[Open the interactive page](https://patrickiben.github.io/conjecture-152/)** to compare the counts and to see how uneven the tracing would have to be to explain them.
 
+**[Watch the film · 5:59](https://youtu.be/Xs3vUGE08Y8)** for a walk through the recount and what it doesn't settle.
+
 Kamen Levi reported the enrichment and a maternal lean outside Iceland before this recount: https://doi.org/10.5281/zenodo.25453272
 
 ## Files
