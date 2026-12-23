@@ -1,0 +1,330 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Which parent made this mutation?</title><style>
+  :root {
+    --navy: #1f2a44;
+    --navy-dark: #151e33;
+    --teal: #2b6e6a;
+    --teal-bg: #eef7f6;
+    --gold: #9a7b2b;
+    --gold-light: #e2c574;
+    --gold-bg: #fbf5e9;
+    --gold-border: #e7d4a5;
+    --slate: #54607a;
+    --bg: #f4f6fa;
+    --card: #ffffff;
+    --border: #d5dde8;
+    --good: #1d6b3c;
+    --good-bg: #eaf6ee;
+    --bad: #b42318;
+    --bad-bg: #fdeeed;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--navy);
+    line-height: 1.58;
+  }
+  header {
+    background: var(--navy);
+    color: #ffffff;
+    padding: 1.05rem 1.75rem 0.9rem;
+    border-bottom: 3px solid var(--gold);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .head-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .brand-kicker {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    font-weight: 700;
+  }
+  header h1 {
+    margin: 0.15rem 0 0;
+    font-size: 1.24rem;
+    letter-spacing: -0.01em;
+  }
+  .hash-pill {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.74rem;
+    background: rgba(255, 255, 255, 0.10);
+    color: #dce3ee;
+    padding: 0.32rem 0.65rem;
+    border-radius: 6px;
+  }
+  .tabs {
+    max-width: 1180px;
+    margin: 0.8rem auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    padding: 0;
+    background: transparent;
+    border-bottom: none;
+  }
+  .tab-btn {
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.11);
+    color: #e5ebf5;
+    font-weight: 600;
+    font-size: 0.86rem;
+    padding: 0.48rem 0.9rem;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .tab-btn:hover:not([aria-selected="true"]) { background: rgba(255, 255, 255, 0.20); }
+  .tab-btn[aria-selected="true"] {
+    background: var(--teal);
+    color: #ffffff;
+    border-color: var(--teal);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 1.05rem;
+  }
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--navy);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+  }
+  .kpi-card.teal { border-top-color: var(--teal); }
+  .kpi-card.gold { border-top-color: var(--gold); }
+  .kpi-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--slate);
+  }
+  .kpi-val {
+    font-size: 1.65rem;
+    font-weight: 800;
+    margin: 0.2rem 0 0.1rem;
+    color: var(--navy);
+  }
+  .kpi-sub {
+    font-size: 0.8rem;
+    color: var(--slate);
+  }
+  main {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 1.35rem 1.75rem 3rem;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 1.2rem;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.15rem 1.25rem;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  .panel h2 {
+    margin: 0 0 0.65rem;
+    font-size: 1.16rem;
+    color: var(--navy);
+  }
+  .panel h3 {
+    margin: 0.65rem 0 0.4rem;
+    font-size: 1.02rem;
+    color: var(--navy);
+  }
+  .control-row {
+    margin-bottom: 0.85rem;
+  }
+  .control-row label {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+    font-size: 0.88rem;
+    margin-bottom: 0.25rem;
+    color: #1e293b;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--navy);
+  }
+  select, input[type="search"], textarea {
+    width: 100%;
+    padding: 0.48rem 0.65rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    font-family: inherit;
+    background: #ffffff;
+    color: #0f172a;
+  }
+  .preset-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0.55rem 0 0.95rem;
+  }
+  .preset-btn, .action-btn {
+    appearance: none;
+    border: 1px solid #bfd0e2;
+    background: #f3f7fb;
+    color: var(--navy);
+    padding: 0.38rem 0.7rem;
+    border-radius: 5px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .preset-btn:hover, .action-btn:hover { background: #e3edf7; }
+  .action-btn.primary {
+    background: var(--navy);
+    color: #ffffff;
+    border-color: var(--navy);
+  }
+  .metric-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 0.65rem;
+    margin: 0.75rem 0;
+  }
+  .metric-box {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.6rem 0.75rem;
+    background: #fafcfe;
+  }
+  .metric-box .m-label {
+    font-size: 0.79rem;
+    color: var(--slate);
+    letter-spacing: 0.01em;
+    font-weight: 600;
+  }
+  .metric-box .m-val {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-top: 0.15rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+ body{font-size:17px} .panel h2{font-size:21px} .tab-btn,.preset-btn{font-size:16px}.preset-btn[aria-pressed=true]{background:var(--navy);color:white} #copy{margin:.6rem 0 1.25rem}
+ #regimeNote{background:var(--teal-bg);padding:12px 15px;border-left:4px solid var(--teal);font-weight:550}
+ .metric-box .m-label{font-size:15px}.metric-box .m-val{font-size:21px}.metric-grid{grid-template-columns:1fr 1fr}
+ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+ td,th{text-align:right;padding:6px 2px;border-bottom:1px solid var(--border)}th:first-child{text-align:left}
+ #headline{color:#205d57;font-weight:650;font-size:19px}#headline strong{font-size:23px;color:var(--navy);padding-right:8px}
+ #art svg{display:block;width:96%;margin:8px auto 10px}#src{color:var(--slate);font-size:14px;margin:16px 0 0}
+ a{color:#1c4c77}footer{margin:140px auto 36px;max-width:1140px;padding:20px}
+ @media(max-width:900px){header{position:static;padding:14px}main{padding:12px}.panel{padding:14px}.metric-grid{grid-template-columns:1fr}.grid-2>*{min-width:0}td,th{font-size:13px}}
+ </style><header><div class="head-inner"><div><div class="brand-kicker">Human genetics  ·  <span class="author">Patrick Iben</span></div><h1>Which parent made this mutation?</h1></div><nav aria-label="Sources" style="display:flex;gap:.55rem 1rem;flex-wrap:wrap;font-size:1rem"><a style="color:#fff;text-decoration:underline;text-underline-offset:4px" href="https://conjectures.claude.com/genome-gazing/152">The conjecture</a><a style="color:#fff;text-decoration:underline;text-underline-offset:4px" href="https://github.com/patrickiben/conjecture-152">Map and program</a></nav></div>
+ <div class="tabs" role="tablist" aria-label="Checks"><button class="tab-btn" role="tab" id="t0">1. Parent counts</button><button class="tab-btn" role="tab" id="t1">2. Uneven tracing</button><button class="tab-btn" role="tab" id="t2">3. Other changes</button></div></header>
+ <main><div class="grid-2"><section class="panel"><h2 id="title"></h2><p id="copy"></p><div id="controls"></div>
+ <div class="preset-bar" id="picker"></div><div class="metric-grid" id="numbers"></div><div id="regimeNote" role="status"></div><p id="src"></p></section>
+ <section class="panel"><h2 id="rs"></h2><div id="headline"></div><div id="art"></div><table id="rows"></table></section></div></main>
+ <footer>Data: Icelandic release (Palsson et al. 2024) and Turner 2026 · <a href="https://github.com/patrickiben/conjecture-152">Recount: map, program and expected output</a> · <a href="https://github.com/patrickiben/conjecture-152#sources">Sources and earlier report</a> · © 2026 Patrick Iben, MIT license</footer><script>const lessons=[counts,tracing,others];
+const D={"hotspots": 2899, "ice_in": 78, "ice_m": 41, "ice_f_max": 4, "ice_out_m": 107, "ice_out_f": 244, "best_in": 19, "best_m": 17, "us_in": 100, "us_m": 26, "us_f_max": 7, "us_out_m": 132, "us_out_f": 253, "ratio": 0.97, "ratio_lo": 0.82, "ratio_hi": 1.14, "ice_del": [37, 85, 2880, 14442, 43.5, 19.9], "us_del": [23, 35, 2050, 8416, 65.7, 24.4], "ice_snv": [230, 892, 62520, 300120, 25.8, 20.8], "us_snv": [184, 669, 51348, 238144, 27.5, 21.6], "kg_in": 14, "kg_traced": 10, "kg_m": 9, "kg_trios": 602, "us_children": 9848, "ice_children": 9651, "tipping": 1.764231001, "best_tipping": 2.380639592};
+const mum='#9b3345',dad='#2a628f',none='#c3ced7';
+const down2=v=>(Math.floor(v*100)/100).toFixed(2);
+const n0=v=>v.toLocaleString('en-US');
+// chance that m or more of n traced changes are the mother's if both parents make them equally often and hers are traced r times as often
+const tail=(m,n,r)=>{let p=r/(1+r),s=0;for(let i=m;i<=n;i++){let c=1;for(let j=0;j<i;j++)c*=(n-j)/(j+1);s+=c*Math.pow(p,i)*Math.pow(1-p,n-i)}return s};
+const up=v=>{let e=Math.floor(Math.log10(v))-1,k=Math.ceil(v/Math.pow(10,e)-1e-9);if(v>=1e-5)return (k*Math.pow(10,e)).toFixed(Math.max(0,-e));if(k===100){k=10;e++}return (k/10).toFixed(1)+' × 10<sup>'+(e+1)+'</sup>'};
+const share=(y,m,d,lm,ld,name)=>{let w=470*m/(m+d);return txt(15,y-14,name,'start',blue,17)+rect(15,y,w,46,mum)+rect(15+w,y,470-w,46,dad)+txt(28,y+30,lm,'start','white',17)+(470-w>105?txt(472,y+30,ld,'end','white',17):txt(485,y-14,ld,'end',dad,17))};
+function counts(){
+ panel('Who passed on the new duplications?','Three or four letters of DNA were copied in the child. Some copies can be traced to a parent. Small counts are shown as limits, and each limit is set in the father’s favor.',[['us','Two collections'],['ice','Iceland'],['best','Iceland, traced best'],['raw','Raw reads']],['Traced to the mother','Traced to the father','New duplications in the hotspots','Chance under an even split'],'Inside the hotspots, and elsewhere','',id=>{
+ let r={us:[D.us_m,D.us_f_max,D.us_in,'at most ',D.us_out_m,D.us_out_f,'Simons Simplex Collection and SPARK, '+n0(D.us_children)+' children  ·  Turner 2026'],ice:[D.ice_m,D.ice_f_max,D.ice_in,'at most ',D.ice_out_m,D.ice_out_f,'Icelandic release, '+n0(D.ice_children)+' children'],best:[D.best_m,D.best_in-D.best_m,D.best_in,'at most ',0,0,'Icelandic children with over 80% of their mutations traced  ·  Every other duplication counted as the father’s'],raw:[D.kg_m,D.kg_traced-D.kg_m,D.kg_in,'',0,0,'1000 Genomes, '+D.kg_trios+' children  ·  Read directly from the public raw data']}[id];
+ let [m,d,all,lim,om,od,src]=r;
+ let g=share(48,m,d,'Mother '+m,'Father '+lim+d,'Inside the hotspots')+(om?share(150,om,od,'Mother '+om,'Father '+od,'Elsewhere'):'');
+ show('src')(src);
+ result([m,lim+d,all,'at most '+up(tail(m,m+d,1))],'Mothers lead inside the hotspots',{us:'Outside the hotspots, fathers lead, as they do for most new mutations.',ice:'These are the counts on the conjecture’s page. The redrawn map gives the same ones.',best:'Even with every other duplication given to the father, mothers lead.',raw:'A small sample. Kamen Levi reported this lean first, in some of the same families.'}[id],g,om?[['Traced to','Mother','Father'],['Inside',m,lim+d],['Elsewhere',om,od]]:[['Traced to','Mother','Father'],['Inside',m,lim+d]],om?215:120)
+ })
+}
+function tracing(){
+ panel('Could uneven tracing fake the lead?','If mothers’ mutations were easier to trace, they could lead without being more common. Set how many times as often theirs are traced. Then see how often an even split would still give a lead this large.',[['even','Equal'],['long','Long-read limit'],['fade','Where it fades']],['Traced to the mother','Expected from an even split','Chance under an even split','Usual threshold'],'How large would the imbalance have to be?','Two collections, '+D.us_m+' against at most '+D.us_f_max+'  ·  Long reads: single-letter changes in the Simons families',id=>{
+ let n=D.us_m+D.us_f_max,lo=1,hi=2.5,X=v=>62+(v-lo)/(hi-lo)*418,Y=p=>20+(-Math.log10(p))/3.4*170;
+ function draw(v){
+  let p=tail(D.us_m,n,v),ok=p<.05,g='';
+  for(const [t,l] of [[1,'1'],[.1,'0.1'],[.01,'0.01'],[.001,'0.001']])g+=line(62,Y(t),480,Y(t),'#dfe6ed',1.5)+txt(52,Y(t)+5,l,'end',grey,14);
+  g+=line(62,Y(.05),480,Y(.05),gold,2.5,'7 4')+txt(X(D.ratio_hi)+8,Y(.05)-8,'Threshold 0.05','start',gold,14);
+  g+=rect(X(1),20,X(D.ratio_hi)-X(1),170,'#e3efec',0)+txt(X(D.ratio_hi)+6,186,'Long reads allow up to '+D.ratio_hi,'start',green,14)+line(X(D.ratio_hi),20,X(D.ratio_hi),190,green,2.5);
+  let pts=[];for(let i=0;i<=100;i++){let r=lo+(hi-lo)*i/100;pts.push([X(r).toFixed(1),Y(tail(D.us_m,n,r)).toFixed(1)])}
+  g+=pathline(pts,blue,4);
+  for(let t=1;t<=2.5;t+=.5)g+=txt(X(t),211,t.toFixed(1),'middle',grey,14);
+  g+=dot(X(v),Y(p),10,ok?mum:gold)+txt(271,232,'Times as often that a mother’s mutation is traced','middle',grey,14);
+  result([D.us_m+' of at most '+n,(n*v/(1+v)).toFixed(1)+' of '+n,'at most '+up(p),'0.05'],ok?'Mothers still lead':'The lead could be uneven tracing',ok?'An even split would rarely give this lead, even with tracing this uneven.':'From here on, uneven tracing alone could explain the lead.',g,[['Where the evidence fades','Times as often'],['Two collections',down2(D.tipping)],['Iceland, traced best',down2(D.best_tipping)],['Measured with long reads','at most '+D.ratio_hi]],240)
+ }
+ let v={even:1,long:D.ratio_hi,fade:Math.ceil(D.tipping*100)/100}[id];
+ widget('Times as often that a mother’s mutation is traced',1,2.5,.01,v,x=>{pick('');draw(x)},2);draw(v)
+ })
+}
+function others(){
+ panel('Is it only duplications?','Other kinds of change fall in the same places. Compare the mothers’ share of traced changes inside the hotspots with their share elsewhere.',[['del','Other deletions'],['snv','Single letters']],['Two collections, inside','Two collections, elsewhere','Iceland, inside','Iceland, elsewhere'],'Mothers’ share of traced changes','The split by kind of change was made after seeing the data',id=>{
+ let u=D['us_'+id],i=D['ice_'+id],pc=(a,b)=>(100*a/b).toFixed(0)+'%',g='';
+ [['Two collections',u],['Iceland',i]].forEach(([l,r],j)=>{let y=34+j*104;g+=txt(5,y,l,'start',blue,17);[[r[0]/r[1],mum,'inside'],[r[2]/r[3],none,'elsewhere']].forEach(([s,col,w],h)=>{let z=y+12+h*31;g+=rect(5,z,370*s,24,col)+txt(493,z+18,(100*s).toFixed(0)+'% '+w,'end',blue,16)})});
+ g+=line(5+185,20,5+185,212,grey,1.5,'4 4')+txt(190,228,'Half','middle',grey,14);
+ result([pc(u[0],u[1]),pc(u[2],u[3]),pc(i[0],i[1]),pc(i[2],i[3])],id==='del'?'The mothers’ share more than doubles':'Fathers still make most of them',id==='del'?'Deletions of 3 or 4 letters are left out here. For the others, the mothers’ share still more than doubles in these places.':'Single-letter changes shift only a little toward mothers.',g,[['Mothers’ / all traced','Inside','Elsewhere'],['Two collections',n0(u[0])+' / '+n0(u[1]),n0(u[2])+' / '+n0(u[3])],['Iceland',n0(i[0])+' / '+n0(i[1]),n0(i[2])+' / '+n0(i[3])]],238)
+ })
+}
+const $=s=>document.querySelector(s)
+const blue='#1f3552',green='#226861',gold='#a5650a', grey='#556780'
+const txt=(x,y,t,a='start',col=blue,size=17)=>'<text x="'+x+'" y="'+y+'" fill="'+col+'" font-size="'+size+'" text-anchor="'+a+'" font-weight="600">'+t+'</text>'
+const line=(x,y,u,v,k='#cfdae6',w=2,d='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+k+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>'
+const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="white" stroke-width="2"/>'
+function picture(g,h=220){$('#art').innerHTML='<svg viewBox="0 0 500 '+h+'" aria-hidden="true">'+g+'</svg>'}
+function table(rows){$('#rows').innerHTML=rows.map((r,i)=>'<tr id="row'+i+'">'+r.map((z,j)=>i&&j?'<td>'+z+'</td>':'<th scope="'+(i?'row':'col')+'">'+z+'</th>').join('')+'</tr>').join('')}
+function show(k){return n=>$('#'+k).innerHTML=n}
+function setup(heading,body,actions,labels,right,ref){
+ show('title')(heading);show('copy')(body);show('rs')(right);show('src')(ref)
+ show('picker')(actions.map(([k,t])=>'<button type="button" class="preset-btn" id="'+k+'">'+t+'</button>').join(''))
+ show('numbers')(labels.map(([id,t],i)=>'<div class="metric-box" id="box'+i+'"><div class="m-label">'+t+'</div><div class="m-val" id="'+id+'"></div></div>').join(''))
+ $('#controls').hidden=true
+}
+function pick(id){document.querySelectorAll('.preset-btn').forEach(b=>b.setAttribute('aria-pressed',b.id===id))}
+
+const rect=(x,y,w,h,k,r=3)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+k+'"/>'
+const widget=(name,min,max,step,v,func,scale=2)=>{
+ $('#controls').hidden=false
+ show('controls')('<div class="control-row"><label for="lever">'+name+'<span id="value">'+Number(v).toFixed(scale)+'</span></label><input id="lever" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'"></div>')
+ $('#lever').oninput=()=>{const val=+$('#lever').value;show('value')(val.toFixed(scale));func(val)}
+}
+const pairs=(data)=>data.map(([x,y],i)=>['q'+i,x])
+const metrics=data=>data.forEach((v,i)=>show('q'+i)(v))
+const panel=(title,desc,actions,labels,graph,ref,update)=>{
+ setup(title,desc,actions,pairs(labels.map(x=>[x,''])),graph,ref)
+ const select=id=>{pick(id);show('controls')('');$('#controls').hidden=true;update(id)}
+ actions.forEach(([k])=>$('#'+k).onclick=()=>select(k))
+ select(actions[0][0])
+}
+const result=(values,label,note,g,rows,ht=230)=>{
+ metrics(values);show('headline')(label);show('regimeNote')(note);picture(g,ht);table(rows)
+}
+const pathline=(points,k,w=3)=>'<polyline points="'+points.map(x=>x.join(',')).join(' ')+'" stroke="'+k+'" stroke-width="'+w+'" fill="none"/>'
+function change(j){
+ document.querySelectorAll('.tab-btn').forEach((b,i)=>b.setAttribute('aria-selected',i===j))
+ lessons[j]()
+}
+document.querySelectorAll('.tab-btn').forEach((b,i)=>b.onclick=()=>change(i))
+change(0)
+</script></html>

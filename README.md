@@ -2,6 +2,8 @@
 
 A check of [conjecture 152](https://conjectures.claude.com/genome-gazing/152) on Anthropic's Claude Conjectures site, made outside Anthropic. It counts which parent the new 3–4-bp duplications in gnomAD hotspots came from, in Icelandic and in SSC and SPARK families.
 
+**[Open the interactive page](https://patrickiben.github.io/conjecture-152/)** to compare the counts and to see how uneven the tracing would have to be to explain them.
+
 Kamen Levi reported the enrichment and a maternal lean outside Iceland before this recount: https://doi.org/10.5281/zenodo.25453272
 
 ## Files
@@ -9,8 +11,9 @@ Kamen Levi reported the enrichment and a maternal lean outside Iceland before th
 - `hotspots.bed`: 2,899 hotspots (GRCh38, zero-based), redrawn from gnomAD v4.1.1 genomes alone. The conjecture's page describes its own list of 2,785 but does not include it.
 - `check152.py` and `sheets.py`: the recount. It needs Python 3.9 or later and no packages.
 - `expected_output.txt`: what it prints for `hotspots.bed`.
+- `docs/index.html`: the interactive page. Its 1000 Genomes counts and its long-read ratio come from checks that are not in this repository. Its other counts are in `expected_output.txt` or are sums of counts there.
 
-Claude Code wrote the recount. OpenAI Codex wrote the program that drew the hotspot list.
+Claude Code wrote the recount and built the interactive page. OpenAI Codex wrote the program that drew the hotspot list.
 
 The recount covers the parent of origin only. The enrichment, the comparison of labels between methods and the 1000 Genomes read checks are not part of it.
 
@@ -43,6 +46,12 @@ The variants came from a public copy of the gnomAD v4.1.1 genomes (https://huggi
 - SSC and SPARK went through one pipeline and come from autism families.
 - The plan, written before the calls were joined to the hotspots but not registered, tested SSC and SPARK separately. With the fathers at their limit of seven, neither is significant alone, so the pooled P values are descriptive.
 - The split by type of change was made after seeing the data.
+
+## Sources
+
+- Icelandic mutations: Palsson et al. 2024, https://doi.org/10.5281/zenodo.14025565
+- SSC and SPARK mutations: Turner 2026, https://doi.org/10.1186/s40246-026-00961-8
+- Earlier report of the enrichment and a maternal lean outside Iceland: Kamen Levi, https://doi.org/10.5281/zenodo.25453272
 
 ## License
 
