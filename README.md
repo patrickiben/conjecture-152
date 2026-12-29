@@ -1,12 +1,14 @@
 # Conjecture 152: a recount outside Iceland
 
-A check of [conjecture 152](https://conjectures.claude.com/genome-gazing/152) on Anthropic's Claude Conjectures site, made outside Anthropic. It counts which parent the new 3–4-bp duplications in gnomAD hotspots came from, in Icelandic and in SSC and SPARK families.
+**Do more short DNA duplications trace back to mothers outside Iceland?** Across two US family datasets, 26 of 100 hotspot duplications traced to mothers and at most seven to fathers. **At least 67 remained untraced.** The missing origins matter when interpreting that imbalance.
+
+This independent recount of [conjecture 152](https://conjectures.claude.com/genome-gazing/152) on Anthropic’s Claude Conjectures site compares Icelandic, SSC and SPARK families at **2,899 reconstructed hotspots**. It concerns duplications of three or four DNA bases. The pooled US counts summarize the observations. Neither US cohort on its own rules out an even split under the conservative tracing assumption.
 
 **[Open the interactive page](https://patrickiben.github.io/conjecture-152/)** to compare the counts and to see how uneven the tracing would have to be to explain them.
 
 **[Watch the film · 5:59](https://youtu.be/Xs3vUGE08Y8)** for a walk through the recount and what it doesn't settle.
 
-Kamen Levi reported the enrichment and a maternal lean outside Iceland before this recount: https://doi.org/10.5281/zenodo.25453272
+[Kamen Levi’s earlier analysis](https://doi.org/10.5281/zenodo.25453272) reported enrichment and a maternal lean outside Iceland before this recount.
 
 ## Files
 
