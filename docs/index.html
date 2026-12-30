@@ -160,6 +160,8 @@
   }
   .control-row label {
     display: flex;
+    gap: 12px;
+    align-items: baseline;
     justify-content: space-between;
     font-weight: 600;
     font-size: 0.88rem;
@@ -229,7 +231,7 @@
     font-variant-numeric: tabular-nums;
   }
 
- body{font-size:17px} .panel h2{font-size:21px} .tab-btn,.preset-btn{font-size:16px}.preset-btn[aria-pressed=true]{background:var(--navy);color:white} #copy{margin:.6rem 0 1.25rem}
+ body{font-size:17px} .panel h2{font-size:21px}.tab-btn,.preset-btn,input[type=range]{min-height:44px}#value{font-variant-numeric:tabular-nums} .tab-btn,.preset-btn{font-size:16px}.preset-btn[aria-pressed=true]{background:var(--navy);color:white} #copy{margin:.6rem 0 1.25rem}
  #regimeNote{background:var(--teal-bg);padding:12px 15px;border-left:4px solid var(--teal);font-weight:550}
  .metric-box .m-label{font-size:15px}.metric-box .m-val{font-size:21px}.metric-grid{grid-template-columns:1fr 1fr}
  table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
@@ -240,7 +242,7 @@
  @media(max-width:900px){header{position:static;padding:14px}main{padding:12px}.panel{padding:14px}.metric-grid{grid-template-columns:1fr}.grid-2>*{min-width:0}td,th{font-size:13px}}
  </style><header><div class="head-inner"><div><div class="brand-kicker">Human genetics  ·  <span class="author">Patrick Iben</span></div><h1>Which parent made this mutation?</h1></div><nav aria-label="Sources" style="display:flex;gap:.55rem 1rem;flex-wrap:wrap;font-size:1rem"><a style="color:#fff;text-decoration:underline;text-underline-offset:4px" href="https://youtu.be/Xs3vUGE08Y8" target="_blank" rel="noopener noreferrer">The film</a><a style="color:#fff;text-decoration:underline;text-underline-offset:4px" href="https://conjectures.claude.com/genome-gazing/152">The conjecture</a><a style="color:#fff;text-decoration:underline;text-underline-offset:4px" href="https://github.com/patrickiben/conjecture-152">Map and program</a></nav></div>
  <div class="tabs" role="tablist" aria-label="Checks"><button class="tab-btn" role="tab" id="t0">1. Parent counts</button><button class="tab-btn" role="tab" id="t1">2. Uneven tracing</button><button class="tab-btn" role="tab" id="t2">3. Other changes</button></div></header>
- <main><div class="grid-2"><section class="panel"><h2 id="title"></h2><p id="copy"></p><div id="controls"></div>
+ <main><div class="grid-2" role="tabpanel" id="checkPanel" tabindex="0" aria-labelledby="t0"><section class="panel"><h2 id="title"></h2><p id="copy"></p><div id="controls"></div>
  <div class="preset-bar" id="picker"></div><div class="metric-grid" id="numbers"></div><div id="regimeNote" role="status"></div><p id="src"></p></section>
  <section class="panel"><h2 id="rs"></h2><div id="headline"></div><div id="art"></div><table id="rows"></table></section></div></main>
  <footer>Data: Icelandic release (Palsson et al. 2024) and Turner 2026 · <a href="https://github.com/patrickiben/conjecture-152">Recount: map, program and expected output</a> · <a href="https://github.com/patrickiben/conjecture-152#sources">Sources and earlier report</a> · © 2026 Patrick Iben, MIT license</footer><script>const lessons=[counts,tracing,others];
@@ -264,8 +266,16 @@ function counts(){
 function tracing(){
  panel('Could uneven tracing fake the lead?','If mothers’ mutations were easier to trace, they could lead without being more common. Set how many times as often theirs are traced. Then see how often an even split would still give a lead this large.',[['even','Equal'],['long','Long-read limit'],['fade','Where it fades']],['Traced to the mother','Expected from an even split','Chance under an even split','Usual threshold'],'How large would the imbalance have to be?','Two collections, '+D.us_m+' against at most '+D.us_f_max+'  ·  Long reads: single-letter changes in the Simons families',id=>{
  let n=D.us_m+D.us_f_max,lo=1,hi=2.5,X=v=>62+(v-lo)/(hi-lo)*418,Y=p=>20+(-Math.log10(p))/3.4*170;
+ let point;
  function draw(v){
-  let p=tail(D.us_m,n,v),ok=p<.05,g='';
+  let p=tail(D.us_m,n,v),ok=p<.05;
+  // The curve and reference table are fixed. Only the current point moves.
+  if(point){
+   point.setAttribute('cx',X(v));
+   point.setAttribute('cy',Y(p));
+   point.setAttribute('fill',ok?mum:gold);
+  }else{
+   let g='';
   for(const [t,l] of [[1,'1'],[.1,'0.1'],[.01,'0.01'],[.001,'0.001']])g+=line(62,Y(t),480,Y(t),'#dfe6ed',1.5)+txt(52,Y(t)+5,l,'end',grey,14);
   g+=line(62,Y(.05),480,Y(.05),gold,2.5,'7 4')+txt(X(D.ratio_hi)+8,Y(.05)-8,'Threshold 0.05','start',gold,14);
   g+=rect(X(1),20,X(D.ratio_hi)-X(1),170,'#e3efec',0)+txt(X(D.ratio_hi)+6,186,'Long reads allow up to '+D.ratio_hi,'start',green,14)+line(X(D.ratio_hi),20,X(D.ratio_hi),190,green,2.5);
@@ -273,7 +283,11 @@ function tracing(){
   g+=pathline(pts,blue,4);
   for(let t=1;t<=2.5;t+=.5)g+=txt(X(t),211,t.toFixed(1),'middle',grey,14);
   g+=dot(X(v),Y(p),10,ok?mum:gold)+txt(271,232,'Times as often that a mother’s mutation is traced','middle',grey,14);
-  result([D.us_m+' of at most '+n,(n*v/(1+v)).toFixed(1)+' of '+n,'at most '+up(p),'0.05'],ok?'Mothers still lead':'The lead could be uneven tracing',ok?'An even split would rarely give this lead, even with tracing this uneven.':'From here on, uneven tracing alone could explain the lead.',g,[['Where the evidence fades','Times as often'],['Two collections',down2(D.tipping)],['Iceland, traced best',down2(D.best_tipping)],['Measured with long reads','at most '+D.ratio_hi]],240)
+   picture(g,240)
+   point=$('#art svg circle')
+   table([['Where the evidence fades','Times as often'],['Two collections',down2(D.tipping)],['Iceland, traced best',down2(D.best_tipping)],['Measured with long reads','at most '+D.ratio_hi]])
+  }
+    result([D.us_m+' of at most '+n,(n*v/(1+v)).toFixed(1)+' of '+n,'at most '+up(p),'0.05'],ok?'Mothers still lead':'The lead could be uneven tracing',ok?'An even split would rarely give this lead, even with tracing this uneven.':'From here on, uneven tracing alone could explain the lead.')
  }
  let v={even:1,long:D.ratio_hi,fade:Math.ceil(D.tipping*100)/100}[id];
  widget('Times as often that a mother’s mutation is traced',1,2.5,.01,v,x=>{pick('');draw(x)},2);draw(v)
@@ -318,13 +332,29 @@ const panel=(title,desc,actions,labels,graph,ref,update)=>{
  select(actions[0][0])
 }
 const result=(values,label,note,g,rows,ht=230)=>{
- metrics(values);show('headline')(label);show('regimeNote')(note);picture(g,ht);table(rows)
+ metrics(values);show('headline')(label);show('regimeNote')(note);if(g!==undefined){picture(g,ht);table(rows)}
 }
 const pathline=(points,k,w=3)=>'<polyline points="'+points.map(x=>x.join(',')).join(' ')+'" stroke="'+k+'" stroke-width="'+w+'" fill="none"/>'
 function change(j){
- document.querySelectorAll('.tab-btn').forEach((b,i)=>b.setAttribute('aria-selected',i===j))
+ tabs.forEach((b,i)=>{
+  b.setAttribute('aria-selected',i===j)
+  b.tabIndex=i===j?0:-1
+ })
+ $('#checkPanel').setAttribute('aria-labelledby',tabs[j].id)
  lessons[j]()
 }
-document.querySelectorAll('.tab-btn').forEach((b,i)=>b.onclick=()=>change(i))
+const tabs=Array.from(document.querySelectorAll('.tab-btn'))
+tabs.forEach((b,i)=>{
+ b.setAttribute('aria-controls','checkPanel')
+ b.onclick=()=>change(i)
+ b.onkeydown=e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey)return
+  const last=tabs.length-1
+  const next={Home:0,End:last,ArrowLeft:i===0?last:i-1,ArrowRight:i===last?0:i+1}[e.key]
+  if(!Number.isInteger(next))return
+  e.preventDefault()
+  if(next!==i){change(next);tabs[next].focus()}
+ }
+})
 change(0)
 </script></html>
